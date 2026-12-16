@@ -18,3 +18,10 @@ A sleek and intuitive calculator to measure Robux taxes for Roblox players, acco
 - Responsive design works seamlessly on desktop and mobile
 
 Built with HTML, CSS, and JavaScript by [Diego Aybar](https://github.com/diegoaybar).
+
+## Development
+No build step: open `index.html` in a browser. To run the unit tests (Node 18+):
+
+```bash
+node --test tests/calculator.test.js
+```

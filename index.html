@@ -4,31 +4,33 @@
     <meta charset="UTF-8">
     <title>Robux Tax Calculator</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="title" content="Robux Tax Calculator">
     <meta name="description" content="Calculate Robux taxes instantly with our free Robux Tax Calculator for Roblox players.">
     <meta name="keywords" content="robux tax calculator, robux calculator, roblox tax calculator, robux calc, roblox robux tax, calculate robux tax">
     <meta name="author" content="Diego Aybar">
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-    <meta name="language" content="English">
     <!-- Open Graph Metadata (for embeds like Facebook, Discord) -->
     <meta property="og:title" content="Robux Tax Calculator">
     <meta property="og:description" content="Easily calculate Robux taxes after Roblox's 30% cut with this free tool.">
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://diegoaybar.github.io/RobuxCalculator/robux-tax-calculator"> <!-- Replace with your URL -->
-    <meta property="og:image" content="https://diegoaybar.github.io/RobuxCalculator/assets/images/robux.png"> <!-- Replace with your URL -->
+    <meta property="og:url" content="https://diegoaybar.github.io/RobuxCalculator/">
+    <link rel="canonical" href="https://diegoaybar.github.io/RobuxCalculator/">
+    <meta property="og:image" content="https://diegoaybar.github.io/RobuxCalculator/assets/images/robux.png">
     <!-- Twitter Card Metadata -->
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="Robux Tax Calculator">
     <meta name="twitter:description" content="Free tool to calculate Robux taxes for Roblox players.">
-    <meta name="twitter:image" content="https://diegoaybar.github.io/RobuxCalculator/assets/images/robux.png"> <!-- Replace with your URL -->
-    <link rel="icon" href="assets/images/robux.png" type="image/jpg">
+    <meta name="twitter:image" content="https://diegoaybar.github.io/RobuxCalculator/assets/images/robux.png">
+    <link rel="icon" href="assets/images/robux.png" type="image/png">
+    <meta name="theme-color" content="#121212">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap">
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
     <!-- Header -->
     <header class="header" id="header">
         <nav class="nav container">
-            <a href="#" class="nav__logo">Robux Tax Calculator</a>
+            <h1><a href="./" class="nav__logo">Robux Tax Calculator</a></h1>
         </nav>
     </header>
 
@@ -40,16 +42,18 @@
                 <div class="calculator__content">
                     <h2 class="calculator__title">Calculate Received Robux</h2>
                     <div class="form-box">
-                        <input id="give-input" type="number" step="1" placeholder="Robux Given" aria-label="Robux Given" oninput="calculateReceived()" />
-                        <h3 id="received-result">You will receive <span class="result-number">0</span> <img src="assets/images/robux.png" alt="Robux Icon"> Robux</h3>
+                        <input id="give-input" type="number" min="0" step="1" inputmode="numeric" placeholder="Robux Given" aria-label="Robux Given" />
+                        <p class="result" id="received-result" aria-live="polite"><span class="result-label">You will receive</span> <span class="result-value"><span class="result-number">0</span> <img src="assets/images/robux.png" alt="" width="32" height="32"> Robux</span></p>
+                        <p class="fee">Roblox fee: <span id="received-fee">0</span></p>
                     </div>
                 </div>
                 <!-- Calculate Robux to Give -->
                 <div class="calculator__content">
                     <h2 class="calculator__title">Calculate Robux to Give</h2>
                     <div class="form-box">
-                        <input id="receive-input" type="number" step="1" placeholder="Robux to Receive" aria-label="Robux to Receive" oninput="calculateToGive()" />
-                        <h3 id="to-give-result">You need to give <span class="result-number">0</span> <img src="assets/images/robux.png" alt="Robux Icon"> Robux</h3>
+                        <input id="receive-input" type="number" min="0" step="1" inputmode="numeric" placeholder="Robux to Receive" aria-label="Robux to Receive" />
+                        <p class="result" id="to-give-result" aria-live="polite"><span class="result-label">You need to give</span> <span class="result-value"><span class="result-number">0</span> <img src="assets/images/robux.png" alt="" width="32" height="32"> Robux</span></p>
+                        <p class="fee">Roblox fee: <span id="to-give-fee">0</span></p>
                     </div>
                 </div>
             </div>
@@ -61,8 +65,11 @@
                 The Robux Tax Calculator helps Roblox players calculate how much Robux they’ll receive after the 30% Roblox tax or how much they need to give to get a specific amount after tax. 
                 Enter an amount in "Robux Given" to see what you’ll receive, or in "Robux to Receive" to see how much to give. Results update automatically as you type!
             </p>
+            <p>
+                Roblox rounds the seller's share down, so the "Robux to Give" result is the smallest price that still gets you at least the amount you want.
+            </p>
         </section>
     </main>
-    <script src="javascript/calculator.js"></script>
+    <script src="javascript/calculator.js" defer></script>
 </body>
 </html>
