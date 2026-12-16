@@ -1,27 +1,25 @@
 # Robux Tax Calculator
 
-A sleek and intuitive calculator to measure Robux taxes for Roblox players, accounting for the 30% Roblox tax.
+See how many Robux you get after Roblox's 30% fee, or what to charge to receive an exact amount.
 
-![image](assets/images/example.png)
+**[Open the calculator](https://diegoaybar.github.io/RobuxCalculator/)**
 
-- **Modern dark theme** with a clean, user-friendly design
-- **Automatic calculations**: Input your Robux amount, and results update instantly
-- **Flexible and adaptive layout**: Boxes adjust to the size of your numbers
-- **Easy to use**: Simply enter "Robux Given" or "Robux to Receive" to calculate taxes
-
-[Robux Tax Calculator](https://diegoaybar.github.io/RobuxCalculator/)
+![Screenshot](assets/images/example.png)
 
 ## Features
-- Calculate how much Robux you’ll receive after the 30% tax
-- Determine how much Robux you need to give to receive a specific amount
-- Large, centered numbers with a Robux icon for clarity
-- Responsive design works seamlessly on desktop and mobile
-
-Built with HTML, CSS, and JavaScript by [Diego Aybar](https://github.com/diegoaybar).
+- **Two-way:** type a sale price to see your payout, or type the payout you want to see what to charge
+- **Exact:** uses whole-number math with Roblox's round-down rule, so results are never off by one
+- **Breakdown** of price, fee and payout, with thousands separators as you type
+- Works on phones (number keypad), with keyboards and with screen readers
+- No frameworks, no build step, no external requests
 
 ## Development
-No build step: open `index.html` in a browser. To run the unit tests (Node 18+):
+Open `index.html` in a browser. To run the tests (Node 18+):
 
 ```bash
 node --test tests/calculator.test.js
 ```
+
+When you change `css/style.css` or `javascript/calculator.js`, bump the `?v=` number in `index.html`. Otherwise browsers can mix a cached old file with the new page.
+
+Built by [Diego Aybar](https://github.com/diegoaybar). Not affiliated with Roblox.

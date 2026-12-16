@@ -2,74 +2,83 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Robux Tax Calculator</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Calculate Robux taxes instantly with our free Robux Tax Calculator for Roblox players.">
-    <meta name="keywords" content="robux tax calculator, robux calculator, roblox tax calculator, robux calc, roblox robux tax, calculate robux tax">
+    <meta name="description" content="See how many Robux you get after Roblox's 30% fee, or what to charge to receive an exact amount.">
     <meta name="author" content="Diego Aybar">
-    <!-- Open Graph Metadata (for embeds like Facebook, Discord) -->
-    <meta property="og:title" content="Robux Tax Calculator">
-    <meta property="og:description" content="Easily calculate Robux taxes after Roblox's 30% cut with this free tool.">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://diegoaybar.github.io/RobuxCalculator/">
+    <meta name="theme-color" content="#101114">
     <link rel="canonical" href="https://diegoaybar.github.io/RobuxCalculator/">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Robux Tax Calculator">
+    <meta property="og:description" content="See how many Robux you get after Roblox's 30% fee, or what to charge to receive an exact amount.">
+    <meta property="og:url" content="https://diegoaybar.github.io/RobuxCalculator/">
     <meta property="og:image" content="https://diegoaybar.github.io/RobuxCalculator/assets/images/robux.png">
-    <!-- Twitter Card Metadata -->
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="Robux Tax Calculator">
-    <meta name="twitter:description" content="Free tool to calculate Robux taxes for Roblox players.">
-    <meta name="twitter:image" content="https://diegoaybar.github.io/RobuxCalculator/assets/images/robux.png">
+
     <link rel="icon" href="assets/images/robux.png" type="image/png">
-    <meta name="theme-color" content="#121212">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap">
-    <link rel="stylesheet" href="css/style.css">
+    <!-- Bump ?v= whenever css/js change so browsers don't mix old and new files -->
+    <link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body>
-    <!-- Header -->
-    <header class="header" id="header">
-        <nav class="nav container">
-            <h1><a href="./" class="nav__logo">Robux Tax Calculator</a></h1>
-        </nav>
-    </header>
+    <main class="page">
+        <header class="intro">
+            <img class="intro__icon" src="assets/images/robux.png" alt="" width="56" height="56">
+            <h1>Robux Tax Calculator</h1>
+            <p>Roblox keeps 30% of every sale. Enter a price to see what you get, or enter what you want to get to see what to charge.</p>
+        </header>
 
-    <!-- Main Content -->
-    <main class="main">
-        <section class="calculator section" id="calculator">
-            <div class="calculator__container container">
-                <!-- Calculate Received Robux -->
-                <div class="calculator__content">
-                    <h2 class="calculator__title">Calculate Received Robux</h2>
-                    <div class="form-box">
-                        <input id="give-input" type="number" min="0" step="1" inputmode="numeric" placeholder="Robux Given" aria-label="Robux Given" />
-                        <p class="result" id="received-result" aria-live="polite"><span class="result-label">You will receive</span> <span class="result-value"><span class="result-number">0</span> <img src="assets/images/robux.png" alt="" width="32" height="32"> Robux</span></p>
-                        <p class="fee">Roblox fee: <span id="received-fee">0</span></p>
+        <section class="calc" aria-label="Calculator">
+            <div class="calc__fields">
+                <div class="field">
+                    <label for="price">Sale price</label>
+                    <div class="field__box">
+                        <img src="assets/images/robux.png" alt="" width="24" height="24">
+                        <input id="price" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="0" aria-describedby="price-hint">
                     </div>
+                    <p class="field__hint" id="price-hint">What the buyer pays</p>
                 </div>
-                <!-- Calculate Robux to Give -->
-                <div class="calculator__content">
-                    <h2 class="calculator__title">Calculate Robux to Give</h2>
-                    <div class="form-box">
-                        <input id="receive-input" type="number" min="0" step="1" inputmode="numeric" placeholder="Robux to Receive" aria-label="Robux to Receive" />
-                        <p class="result" id="to-give-result" aria-live="polite"><span class="result-label">You need to give</span> <span class="result-value"><span class="result-number">0</span> <img src="assets/images/robux.png" alt="" width="32" height="32"> Robux</span></p>
-                        <p class="fee">Roblox fee: <span id="to-give-fee">0</span></p>
+
+                <svg class="calc__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg>
+
+                <div class="field">
+                    <label for="net">You receive</label>
+                    <div class="field__box">
+                        <img src="assets/images/robux.png" alt="" width="24" height="24">
+                        <input id="net" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="0" aria-describedby="net-hint">
                     </div>
+                    <p class="field__hint" id="net-hint">After the 30% fee</p>
                 </div>
             </div>
+
+            <dl class="breakdown" aria-live="polite">
+                <div><dt>Sale price</dt><dd id="out-price">0</dd></div>
+                <div><dt>Roblox fee (30%)</dt><dd id="out-fee">0</dd></div>
+                <div class="breakdown__total"><dt>You receive</dt><dd id="out-net">0</dd></div>
+            </dl>
+
+            <div class="presets">
+                <span>Try</span>
+                <button type="button" data-price="100">100</button>
+                <button type="button" data-price="500">500</button>
+                <button type="button" data-price="1,000">1,000</button>
+                <button type="button" data-price="10,000">10,000</button>
+            </div>
+
+            <noscript><p class="calc__noscript">This calculator needs JavaScript enabled.</p></noscript>
         </section>
-        <!-- Explanation Section -->
-        <section class="explanation container">
-            <h2>How to Use the Robux Tax Calculator</h2>
-            <p>
-                The Robux Tax Calculator helps Roblox players calculate how much Robux they’ll receive after the 30% Roblox tax or how much they need to give to get a specific amount after tax. 
-                Enter an amount in "Robux Given" to see what you’ll receive, or in "Robux to Receive" to see how much to give. Results update automatically as you type!
-            </p>
-            <p>
-                Roblox rounds the seller's share down, so the "Robux to Give" result is the smallest price that still gets you at least the amount you want.
-            </p>
+
+        <section class="notes">
+            <h2>How it's calculated</h2>
+            <p>You receive 70% of the sale price, rounded down. A 99 Robux sale pays out 69, not 69.3.</p>
+            <p>When you type in <strong>You receive</strong>, the sale price shown is the lowest price that pays out exactly that amount. To get 700 Robux, charge 1,000.</p>
         </section>
+
+        <footer class="footer">
+            Not affiliated with Roblox. Made by <a href="https://github.com/diegoaybar">Diego Aybar</a> ·
+            <a href="https://github.com/diegoaybar/RobuxCalculator">Source</a>
+        </footer>
     </main>
-    <script src="javascript/calculator.js" defer></script>
+    <script src="javascript/calculator.js?v=3" defer></script>
 </body>
 </html>
