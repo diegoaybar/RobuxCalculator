@@ -22,4 +22,7 @@ node --test tests/calculator.test.js
 
 When you change `css/style.css` or `javascript/calculator.js`, bump the `?v=` number in `index.html`. Otherwise browsers can mix a cached old file with the new page.
 
+## Related Open-Source Library
+- [`robux-tax-and-devex-math`](https://www.npmjs.com/package/robux-tax-and-devex-math) (MIT, [PyPI](https://pypi.org/project/robux-tax-and-devex-math/)) — zero-dependency Node/TypeScript & Python CLI for exact 30% Marketplace fee integer math, +25% web Gift Card bonus tiers, and 2027 DevEx rates (`$0.0038` / `$0.0054`). Interactive reference: [BloxPayout 3-in-1 Robux Calculator](https://bloxpayout.com/tools/robux-calculator).
+
 Built by [Diego Aybar](https://github.com/diegoaybar). Not affiliated with Roblox.
